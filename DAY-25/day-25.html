@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let skills=[[['html','css'],['js','react']],[['python','java'],['fastapi','springboot']]]
+        console.log(skills[1][1][0])
+        let[
+            [static,dynamic],
+            [programs,frameworks]
+        ]=skills
+        console.log(frameworks[0])
+        
+        let obj={
+            name:'john',
+            age:25,
+            address:{
+                city:'hyd',
+                state:'telangana'
+            }
+        }
+        console.log(obj.address.state)
+        let{name,age,address:{city,state}}=obj
+        console.log(city,state)
+
+        let a=['html','css','js']
+        let b=a
+        b[0]='web fundamentals'
+        console.log(a)
+        console.log(b)
+
+        let c=['html','css','js']
+        let d=[...c]
+        d[0]='web fundamentals'
+        console.log(c)
+        console.log(d)
+
+        let obj1={
+            name:'john'
+        }
+        let obj2=obj1
+        obj2.name='jessy'
+
+        console.log(obj1)
+        console.log(obj2)
+
+        let obj3={
+            name:'john'
+        }
+        let obj4={...obj3}
+        obj4.name='jessy'
+
+        console.log(obj3)
+        console.log(obj4)
+
+        let arr1=['html','css']
+        let arr2=['js','react']
+        let frontend=[...arr1,...arr2,'bootstrap']
+        console.log(frontend)
+
+        let std={
+            name:'john'
+        }
+        let std2={
+            age:25
+        }
+        console.log({...std,...std2})
+        let str='hello'
+        console.log([...str])
+
+        let arr=[1,2,3,4,5]
+        let double=arr.map((val,ind,ar)=>{
+            console.log(val)
+            console.log(ind)
+            console.log(ar)
+            return val+val
+        })
+        console.log(double)
+
+        let triple=arr.map(val=>val+val+val)
+        console.log(triple)
+
+        let evenarr=arr.filter((val,ind,ar)=>{
+            return val%2==0
+        })
+        console.log(evenarr)
+
+        let total=arr.reduce((acc,val,ind,ar)=>{
+            return val+acc
+        },0)
+        console.log(total)
+
+        let data=[34,65,23,772,233,7,11]
+        let data1=[...data].sort((a,b)=>{
+            return a-b
+        })
+        console.log(data1)
+
+        let data2=[...data].sort((a,b)=>{
+            return b-a
+        })
+        console.log(data2)
+
+        
+    </script>
+</body>
+</html>
