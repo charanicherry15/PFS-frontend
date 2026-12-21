@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Agency | Jevelin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #292929;
+    background: white;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: white;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e9b64c;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    background:
+    linear-gradient(rgba(15,15,15,.70), rgba(15,15,15,.70)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    width: 85%;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.15;
+    max-width: 700px;
+    font-weight: 800;
+}
+
+.hero p {
+    margin-top: 25px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.play {
+    margin-top: 40px;
+    width: 65px;
+    height: 65px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 100px 0;
+}
+
+.small-title {
+    color: #e9b64c;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: #777;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #fff;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px 45px;
+    margin-top: 65px;
+}
+
+.service-item h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.service-item p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.9;
+}
+
+.service-icon {
+    font-size: 35px;
+    color: #e9b64c;
+    margin-bottom: 20px;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+    background: #f7f7f7;
+    text-align: center;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 55px;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    background: white;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.06);
+}
+
+.portfolio-caption {
+    padding: 20px;
+    text-align: left;
+}
+
+.portfolio-caption h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.portfolio-caption p {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* AWARDS */
+
+.awards {
+    background: #222;
+    color: white;
+    text-align: center;
+}
+
+.awards .section-description {
+    margin: auto;
+    color: #aaa;
+}
+
+.award-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+    margin-top: 60px;
+}
+
+.award-item {
+    border: 1px solid #555;
+    padding: 35px 10px;
+}
+
+.award-item h3 {
+    font-size: 17px;
+    color: #e9b64c;
+    margin-bottom: 10px;
+}
+
+.award-item p {
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* TEAM */
+
+.team {
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.team-member img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.team-member h3 {
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+.team-member p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* PROCESS */
+
+.process {
+    background: #f7f7f7;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 55px;
+}
+
+.process-item span {
+    font-size: 40px;
+    color: #e9b64c;
+    font-weight: 800;
+}
+
+.process-item h3 {
+    font-size: 17px;
+    margin: 20px 0 12px;
+}
+
+.process-item p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.8;
+}
+
+/* CLIENTS */
+
+.clients {
+    text-align: center;
+}
+
+.client-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.client-grid div {
+    padding: 30px 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #999;
+    border: 1px solid #eee;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: #e9b64c;
+    text-align: center;
+    color: #222;
+}
+
+.newsletter h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.newsletter p {
+    margin-bottom: 30px;
+}
+
+.newsletter input {
+    width: 300px;
+    padding: 15px;
+    border: none;
+    outline: none;
+}
+
+.newsletter button {
+    padding: 15px 30px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #222;
+    color: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.contact h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contact h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #171717;
+    color: #888;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .service-grid,
+    .portfolio-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .award-grid,
+    .client-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        height: auto;
+        padding: 25px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .service-grid,
+    .portfolio-grid,
+    .team-grid,
+    .process-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .award-grid,
+    .client-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .newsletter input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">CR<span>.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#clients">Partners</a>
+        <a href="#contact">Contacts</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Creative Ideas<br>For Your Business</h1>
+        <p>WE CREATE DIGITAL EXPERIENCES</p>
+        <div class="play">▶</div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="container">
+        <p class="small-title">What we do</p>
+        <h2 class="section-title">Services & Portfolio</h2>
+        <p class="section-description">
+            We help businesses create powerful brands and meaningful
+            digital experiences through creativity and innovation.
+        </p>
+
+        <div class="service-grid">
+            <div class="service-item">
+                <div class="service-icon">✦</div>
+                <h3>Brand Identity</h3>
+                <p>We create unique brand identities that communicate your business values.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">◈</div>
+                <h3>Marketing</h3>
+                <p>Creative marketing strategies to help your business reach more people.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">◎</div>
+                <h3>Strategy</h3>
+                <p>We develop thoughtful strategies for successful digital experiences.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">▣</div>
+                <h3>Web Design</h3>
+                <p>Modern and attractive websites designed for your business.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">◇</div>
+                <h3>UI & UX</h3>
+                <p>Simple and user-friendly interfaces for better customer experiences.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-icon">✎</div>
+                <h3>Graphic Design</h3>
+                <p>Creative visual designs that make your brand stand out.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <p class="small-title">Our work</p>
+        <h2 class="section-title">Selected Projects</h2>
+        <p class="section-description" style="margin:auto;">
+            A selection of our creative work and recent projects.
+        </p>
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=700" alt="Branding project">
+                <div class="portfolio-caption">
+                    <h3>Oranging Branding</h3>
+                    <p>Brand Identity</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700" alt="Fashion project">
+                <div class="portfolio-caption">
+                    <h3>Modern Essentials Apparel</h3>
+                    <p>Fashion Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700" alt="Festival project">
+                <div class="portfolio-caption">
+                    <h3>Jevelin Festival</h3>
+                    <p>Event Branding</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=700" alt="Office project">
+                <div class="portfolio-caption">
+                    <h3>Post Office</h3>
+                    <p>Creative Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=700" alt="Notebook project">
+                <div class="portfolio-caption">
+                    <h3>Notebook</h3>
+                    <p>Product Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Coffee project">
+                <div class="portfolio-caption">
+                    <h3>Coffee Cup</h3>
+                    <p>Packaging Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700" alt="Print project">
+                <div class="portfolio-caption">
+                    <h3>Print House</h3>
+                    <p>Print Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700" alt="Interior project">
+                <div class="portfolio-caption">
+                    <h3>Marble Visual Identity</h3>
+                    <p>Visual Identity</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700" alt="Magazine project">
+                <div class="portfolio-caption">
+                    <h3>Iconic Magazine</h3>
+                    <p>Editorial Design</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards">
+    <div class="container">
+        <p class="small-title">Recognition</p>
+        <h2 class="section-title">Our Achievements</h2>
+        <p class="section-description">
+            We are proud of the recognition received for our creative work.
+        </p>
+
+        <div class="award-grid">
+            <div class="award-item">
+                <h3>Awwwards</h3>
+                <p>Creative Excellence</p>
+            </div>
+            <div class="award-item">
+                <h3>Adweek</h3>
+                <p>Design Recognition</p>
+            </div>
+            <div class="award-item">
+                <h3>The Webby</h3>
+                <p>Digital Innovation</p>
+            </div>
+            <div class="award-item">
+                <h3>Omma</h3>
+                <p>Creative Awards</p>
+            </div>
+            <div class="award-item">
+                <h3>Design Pick</h3>
+                <p>Visual Design</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+    <div class="container">
+        <p class="small-title">Meet our people</p>
+        <h2 class="section-title">Master Crew</h2>
+        <p class="section-description" style="margin:auto;">
+            A creative team working together to bring ideas to life.
+        </p>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700" alt="Team member">
+                <h3>Creative Director</h3>
+                <p>Creative Direction</p>
+            </div>
+
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700" alt="Team member">
+                <h3>Art Director</h3>
+                <p>Art & Design</p>
+            </div>
+
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700" alt="Team member">
+                <h3>Designer</h3>
+                <p>Graphic Design</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+    <div class="container">
+        <p class="small-title">How we work</p>
+        <h2 class="section-title">Our Creative Process</h2>
+
+        <div class="process-grid">
+            <div class="process-item">
+                <span>01</span>
+                <h3>Project Visualisation</h3>
+                <p>We understand your goals and transform your ideas into a creative vision.</p>
+            </div>
+
+            <div class="process-item">
+                <span>02</span>
+                <h3>Creation & Selection</h3>
+                <p>We explore concepts, create designs and select the best solutions.</p>
+            </div>
+
+            <div class="process-item">
+                <span>03</span>
+                <h3>Launching Campaign</h3>
+                <p>We bring the final project to life and launch it successfully.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="clients">
+    <div class="container">
+        <p class="small-title">Our partners</p>
+        <h2 class="section-title">Clients & Partners</h2>
+
+        <div class="client-grid">
+            <div>LOGO 01</div>
+            <div>BRAND 02</div>
+            <div>STUDIO 03</div>
+            <div>COMPANY 04</div>
+            <div>DESIGN 05</div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="container">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to our newsletter for creative news and updates.</p>
+
+        <input type="email" placeholder="Enter your email address">
+        <button type="button">Subscribe</button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-grid">
+
+            <div>
+                <h2>CR Creative Agency</h2>
+                <p>
+                    We create innovative digital experiences and
+                    meaningful designs for brands and businesses.
+                </p>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Email: info@example.com</p>
+                <p>Phone: +123 456 789</p>
+                <p>Address: Creative Street</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#services">Services</a></p>
+                <p><a href="#portfolio">Projects</a></p>
+                <p><a href="#team">Team</a></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    Copyright © 2026 CR Creative Agency. All Rights Reserved.
+</footer>
+
+</body>
+</html>

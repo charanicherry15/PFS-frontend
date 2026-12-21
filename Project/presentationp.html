@@ -1,0 +1,1463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative CSS Studio</title>
+
+    <style>
+
+        /* Basic Webpage Styling */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f3fa;
+            color: #303044;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px;
+            background: linear-gradient(
+                to right, #e6e6fa, #d5f5e3, #fadadd
+            );
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #59428c;
+        }
+
+        /* Show and Hide Property Labels */
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #7863ad;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eee7fa;
+            color: #59428c;
+            font-family: monospace;
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .hide-tags .tag,
+        .hide-tags pre {
+            display: none;
+        }
+
+        /* Example Output Layout */
+
+        .examples {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        figure {
+            flex: 1 1 200px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .stage {
+            height: 200px;
+            background: #f5f5f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        figcaption {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #eee7fa;
+            color: #59428c;
+            padding: 15px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* 1. Backdrop Filter */
+
+        .scenery {
+            background: repeating-linear-gradient(
+                45deg,
+                #b9a4e7 0px 25px,
+                #f6b9d0 25px 50px,
+                #a9dfd0 50px 75px
+            );
+        }
+
+        .glass {
+            width: 170px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid white;
+            border-radius: 15px;
+        }
+
+        .frosted {
+            backdrop-filter: blur(10px);
+        }
+
+        /* 2. Blur Effect */
+
+        .blurred {
+            filter: blur(5px);
+        }
+
+        /* 3. Grayscale Effect */
+
+        .gray {
+            filter: grayscale(100%);
+        }
+
+        /* 4. Clip Path */
+
+        .circle {
+            clip-path: circle(50%);
+        }
+
+        .triangle {
+            clip-path: polygon(
+                50% 0%, 0% 100%, 100% 100%
+            );
+        }
+
+        /* 5. Shape Outside */
+
+        .article {
+            background: #f5f5f8;
+            padding: 15px;
+            text-align: left;
+            display: flow-root;
+        }
+
+        .article img {
+            width: 110px;
+            height: 110px;
+            float: left;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .wrap img {
+            shape-outside: circle(50%);
+            shape-margin: 5px;
+        }
+
+        /* 6. Mix Blend Mode */
+
+        .overlap {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            background: white;
+            isolation: isolate;
+        }
+
+        .disc {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            top: 20px;
+        }
+
+        .blue {
+            background: skyblue;
+            left: 10px;
+        }
+
+        .pink {
+            background: pink;
+            left: 70px;
+        }
+
+        .multiply {
+            mix-blend-mode: multiply;
+        }
+
+        /* 7. Background Blend Mode */
+
+        .banner {
+            width: 90%;
+            height: 170px;
+            background-image: url("nature.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blended {
+            background-color: purple;
+            background-blend-mode: screen;
+        }
+
+        /* 8. Drop Shadow */
+
+        .star {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+        }
+
+        .boxshadow {
+            box-shadow: 5px 5px 5px gray;
+        }
+
+        .dropshadow {
+            filter: drop-shadow(5px 5px 5px gray);
+        }
+
+        /* 9. Mask Image */
+
+        .masked {
+            mask-image: linear-gradient(
+                to bottom, black, transparent
+            );
+        }
+
+        /* 10. Conic Gradient */
+
+        .plain-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: lavender;
+        }
+
+        .wheel {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(
+                pink, purple, skyblue, pink
+            );
+        }
+
+        .progress {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #9275ca 75%, #e5e5eb 0
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress span {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 11. Border Image */
+
+        .plain-border {
+            padding: 25px;
+            background: white;
+            border: 5px solid gray;
+        }
+
+        .gradient-border {
+            padding: 25px;
+            background: white;
+            border: 5px solid;
+            border-image: linear-gradient(
+                to right, purple, pink, blue
+            ) 1;
+        }
+
+        /* 12. 3D Transform */
+
+        .product {
+            width: 140px;
+            padding: 15px;
+            background: #e6e6fa;
+            border: 1px solid #b9a4e7;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .product span {
+            display: block;
+            font-size: 45px;
+        }
+
+        .rotate {
+            transform: rotateY(45deg);
+        }
+
+        /* 13. Perspective */
+
+        .depth {
+            perspective: 300px;
+        }
+
+        /* 14. Transition */
+
+        .hover-card {
+            transition: transform 0.5s;
+            cursor: pointer;
+        }
+
+        .hover-card:hover,
+        .hover-card:focus {
+            transform: rotateY(45deg);
+        }
+
+        .instant-card:hover,
+        .instant-card:focus {
+            transform: rotateY(45deg);
+        }
+
+        /* 15. Text Stroke */
+
+        .normal-text {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stroke-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: transparent;
+            -webkit-text-stroke: 2px purple;
+        }
+
+        /* 16. Background Clip */
+
+        .gradient-text {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(
+                to right, purple, pink, blue
+            );
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* 17. Object Fit */
+
+        .fit-image {
+            width: 180px;
+            height: 120px;
+            background: #e6e6fa;
+            border: 1px solid #aaa;
+        }
+
+        .fill {
+            object-fit: fill;
+        }
+
+        .contain {
+            object-fit: contain;
+        }
+
+        .cover {
+            object-fit: cover;
+        }
+
+        /* Footer */
+
+        footer {
+            background: linear-gradient(
+                to right, #e6e6fa, #fadadd, #d6eaf8
+            );
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hover-card {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Webpage Heading -->
+
+    <header>
+        <h1>Creative CSS Studio</h1>
+
+        <h3>
+            Advanced Visual Effects and Graphic Properties in CSS
+        </h3>
+
+        <p>
+            Explore the Code | Compare the Output | Learn CSS
+        </p>
+    </header>
+
+    <main id="showcase">
+
+        <!-- Show and Hide Properties Button -->
+
+        <div class="toolbar">
+
+            <strong>CSS Visual Effects Gallery</strong>
+
+            <button id="toggle" type="button" aria-pressed="true">
+                Hide CSS Properties
+            </button>
+
+        </div>
+
+
+        <!-- 1. Backdrop Filter -->
+
+        <section>
+
+            <h2>1. Backdrop Filter</h2>
+
+            <span class="tag">backdrop-filter</span>
+
+            <p>
+                Applies graphical effects to the area behind an element.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+                    <div class="stage scenery">
+                        <div class="glass">
+                            <b>Login Card</b>
+                            <p>Welcome Back!</p>
+                        </div>
+                    </div>
+                    <figcaption>Before</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="stage scenery">
+                        <div class="glass frosted">
+                            <b>Login Card</b>
+                            <p>Welcome Back!</p>
+                        </div>
+                    </div>
+                    <figcaption>After - Frosted Glass</figcaption>
+                </figure>
+
+            </div>
+
+            <pre><code>background: rgba(255, 255, 255, 0.3);
+backdrop-filter: blur(10px);</code></pre>
+
+            <p>
+                <b>Application:</b> Login forms and glassmorphism.
+            </p>
+
+        </section>
+
+
+        <!-- 2. Blur Effect -->
+
+        <section>
+
+            <h2>2. Blur Effect</h2>
+
+            <span class="tag">filter: blur()</span>
+
+            <p>
+                Makes an image or element appear blurred.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize" class="photo" alt="Flower">
+                    </div>
+                    <figcaption>Original Image</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize"
+                             class="photo blurred" alt="Blurred flower">
+                    </div>
+                    <figcaption>Blurred Image</figcaption>
+                </figure>
+
+            </div>
+
+            <pre><code>filter: blur(5px);</code></pre>
+
+            <p>
+                <b>Application:</b> Background images and visual effects.
+            </p>
+
+        </section>
+
+
+        <!-- 3. Grayscale Effect -->
+
+        <section>
+
+            <h2>3. Grayscale Effect</h2>
+
+            <span class="tag">filter: grayscale()</span>
+
+            <p>
+                Converts a colourful image into shades of grey.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize" class="photo" alt="Flower">
+                    </div>
+                    <figcaption>Original Image</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize"
+                             class="photo gray" alt="Grayscale flower">
+                    </div>
+                    <figcaption>Grayscale Image</figcaption>
+                </figure>
+
+            </div>
+
+            <pre><code>filter: grayscale(100%);</code></pre>
+
+            <p>
+                <b>Application:</b> Photo galleries and portfolios.
+            </p>
+
+        </section>
+
+
+        <!-- 4. Clip Path -->
+
+        <section>
+
+            <h2>4. Clip Path</h2>
+
+            <span class="tag">clip-path</span>
+
+            <p>
+                Displays an image in different geometric shapes.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize" class="photo" alt="Nature">
+                    </div>
+                    <figcaption>Original</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize"
+                             class="photo circle" alt="Circular nature image">
+                    </div>
+                    <figcaption>Circle</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize"
+                             class="photo triangle" alt="Triangular nature image">
+                    </div>
+                    <figcaption>Triangle</figcaption>
+                </figure>
+
+            </div>
+
+            <pre><code>clip-path: circle(50%);
+
+clip-path: polygon(50% 0%, 0% 100%, 100% 100%);</code></pre>
+
+            <p>
+                <b>Application:</b> Profile pictures and creative shapes.
+            </p>
+
+        </section>
+
+
+        <!-- 5. Shape Outside -->
+
+        <section>
+
+            <h2>5. Shape Outside</h2>
+
+            <span class="tag">shape-outside</span>
+
+            <p>
+                Allows text to flow around custom shapes.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="article">
+
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize" alt="Flower">
+
+                        Flowers are a beautiful part of nature.
+                        They come in different colours, shapes and sizes.
+                        Flowers make gardens more attractive and bring
+                        freshness to our surroundings. Creative webpage
+                        layouts make articles more enjoyable to read.
+
+                    </div>
+
+                    <figcaption>Before - Rectangular Text Wrap</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="article wrap">
+
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize" alt="Flower">
+
+                        Flowers are a beautiful part of nature.
+                        They come in different colours, shapes and sizes.
+                        Flowers make gardens more attractive and bring
+                        freshness to our surroundings. Creative webpage
+                        layouts make articles more enjoyable to read.
+
+                    </div>
+
+                    <figcaption>After - Circular Text Wrap</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>float: left;
+border-radius: 50%;
+shape-outside: circle(50%);</code></pre>
+
+            <p>
+                <b>Application:</b> Blogs and online magazines.
+            </p>
+
+        </section>
+
+
+        <!-- 6. Mix Blend Mode -->
+
+        <section>
+
+            <h2>6. Mix Blend Mode</h2>
+
+            <span class="tag">mix-blend-mode</span>
+
+            <p>
+                Blends an element with the content behind it.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="overlap">
+                            <div class="disc blue"></div>
+                            <div class="disc pink"></div>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Overlapping</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="overlap">
+                            <div class="disc blue"></div>
+                            <div class="disc pink multiply"></div>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Multiply Blend Mode</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>mix-blend-mode: multiply;</code></pre>
+
+            <p>
+                <b>Application:</b> Creative posters and image overlays.
+            </p>
+
+        </section>
+
+
+        <!-- 7. Background Blend Mode -->
+
+        <section>
+
+            <h2>7. Background Blend Mode</h2>
+
+            <span class="tag">background-blend-mode</span>
+
+            <p>
+                Blends a background image with a background colour.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+                        <div class="banner"></div>
+                    </div>
+
+                    <figcaption>Original Background</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+                        <div class="banner blended"></div>
+                    </div>
+
+                    <figcaption>Blended Background</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>background-image: url("https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize");
+background-color: purple;
+background-blend-mode: screen;</code></pre>
+
+            <p>
+                <b>Application:</b> Website banners and backgrounds.
+            </p>
+
+        </section>
+
+
+        <!-- 8. Drop Shadow -->
+
+        <section>
+
+            <h2>8. Drop Shadow</h2>
+
+            <span class="tag">filter: drop-shadow()</span>
+
+            <p>
+                Adds a shadow that follows the actual shape of an image.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/xEAgbSFNDNdlkaperyPIKcZu_pgaXCyxeFFLv4CCRRQStMQsT90PY8mFqKAY3AVkDyR5x7qhtCiLYo7jtJi7LFuL2fmO26BXSVRC-aSzVBZfNMKOjWezftsREjuLfV8r84qCihUxz2Jbn25ltFKHgFvhSeWgfU-GkBgnM9c27QILHd6Vnt4nSyEfkqjaRjU8?purpose=fullsize" class="star" alt="Star">
+                    </div>
+
+                    <figcaption>Original</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/xEAgbSFNDNdlkaperyPIKcZu_pgaXCyxeFFLv4CCRRQStMQsT90PY8mFqKAY3AVkDyR5x7qhtCiLYo7jtJi7LFuL2fmO26BXSVRC-aSzVBZfNMKOjWezftsREjuLfV8r84qCihUxz2Jbn25ltFKHgFvhSeWgfU-GkBgnM9c27QILHd6Vnt4nSyEfkqjaRjU8?purpose=fullsize"
+                             class="star boxshadow" alt="Star with box shadow">
+                    </div>
+
+                    <figcaption>Box Shadow</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/xEAgbSFNDNdlkaperyPIKcZu_pgaXCyxeFFLv4CCRRQStMQsT90PY8mFqKAY3AVkDyR5x7qhtCiLYo7jtJi7LFuL2fmO26BXSVRC-aSzVBZfNMKOjWezftsREjuLfV8r84qCihUxz2Jbn25ltFKHgFvhSeWgfU-GkBgnM9c27QILHd6Vnt4nSyEfkqjaRjU8?purpose=fullsize"
+                             class="star dropshadow" alt="Star with drop shadow">
+                    </div>
+
+                    <figcaption>Drop Shadow</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>box-shadow: 5px 5px 5px gray;
+
+filter: drop-shadow(5px 5px 5px gray);</code></pre>
+
+            <p>
+                <b>Application:</b> Logos, icons and transparent images.
+            </p>
+
+        </section>
+
+
+        <!-- 9. Mask Image -->
+
+        <section>
+
+            <h2>9. Mask Image</h2>
+
+            <span class="tag">mask-image</span>
+
+            <p>
+                Hides or reveals specific parts of an image.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize" class="photo" alt="Nature">
+                    </div>
+
+                    <figcaption>Original Image</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+                        <img src="https://images.openai.com/static-rsc-4/gQwTvP8ucYIFv5V0ZeoF1Ja1Whmf6k4YTyi60kqi2esz7V4Ilv5XqXWxJTzOh8Lp9RDJSn_Uv1SxVoFsfrW6fW0LHR9zegXwCZ2i-UHlKe9iGkVBXEnzd5KcoSsOtA68T3a4QN2AYBouzfdOG2m06cFQ8dVcG9VVNko9gjb4fKvAcQQKzr_3KsrQmVUw7uKf?purpose=fullsize"
+                             class="photo masked" alt="Fading nature image">
+                    </div>
+
+                    <figcaption>Fading Image</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>mask-image: linear-gradient(
+    to bottom, black, transparent
+);</code></pre>
+
+            <p>
+                <b>Application:</b> Fading images and creative banners.
+            </p>
+
+        </section>
+
+
+        <!-- 10. Conic Gradient -->
+
+        <section>
+
+            <h2>10. Conic Gradient</h2>
+
+            <span class="tag">conic-gradient()</span>
+
+            <p>
+                Creates a colour transition around a centre point.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+                        <div class="plain-circle"></div>
+                    </div>
+
+                    <figcaption>Normal Circle</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+                        <div class="wheel"></div>
+                    </div>
+
+                    <figcaption>Conic Gradient</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="progress">
+                            <span>75%</span>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Progress Indicator</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>background: conic-gradient(
+    pink, purple, skyblue, pink
+);
+
+background: conic-gradient(
+    #9275ca 75%, #e5e5eb 0
+);</code></pre>
+
+            <p>
+                <b>Application:</b> Colour wheels and progress indicators.
+            </p>
+
+        </section>
+
+
+        <!-- 11. Border Image -->
+
+        <section>
+
+            <h2>11. Border Image</h2>
+
+            <span class="tag">border-image</span>
+
+            <p>
+                Uses an image or gradient as the border of an element.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="plain-border">
+                            Welcome to CSS
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Border</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="gradient-border">
+                            Welcome to CSS
+                        </div>
+
+                    </div>
+
+                    <figcaption>Gradient Border</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>border: 5px solid;
+
+border-image: linear-gradient(
+    to right, purple, pink, blue
+) 1;</code></pre>
+
+            <p>
+                <b>Application:</b> Product cards and decorative borders.
+            </p>
+
+        </section>
+
+
+        <!-- 12. 3D Transform -->
+
+        <section>
+
+            <h2>12. 3D Transform</h2>
+
+            <span class="tag">transform: rotateY()</span>
+
+            <p>
+                Rotates an element in three-dimensional space.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="product">
+                            <span>👟</span>
+                            <b>Sports Shoes</b>
+                            <p>₹1499</p>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Card</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="product rotate">
+                            <span>👟</span>
+                            <b>Sports Shoes</b>
+                            <p>₹1499</p>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Rotated Card - 45 Degrees</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>transform: rotateY(45deg);</code></pre>
+
+            <p>
+                <b>Application:</b> Product cards and 3D animations.
+            </p>
+
+        </section>
+
+
+        <!-- 13. Perspective -->
+
+        <section>
+
+            <h2>13. Perspective</h2>
+
+            <span class="tag">perspective</span>
+
+            <p>
+                Adds depth and makes 3D effects appear more realistic.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="product">
+                            <span>👟</span>
+                            <b>Sports Shoes</b>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Card</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="product rotate">
+                            <span>👟</span>
+                            <b>Sports Shoes</b>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Without Perspective</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage depth">
+
+                        <div class="product rotate">
+                            <span>👟</span>
+                            <b>Sports Shoes</b>
+                        </div>
+
+                    </div>
+
+                    <figcaption>With Perspective</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>.container {
+    perspective: 300px;
+}
+
+.card {
+    transform: rotateY(45deg);
+}</code></pre>
+
+            <p>
+                <b>Application:</b> 3D galleries and interactive cards.
+            </p>
+
+        </section>
+
+
+        <!-- 14. Transition -->
+
+        <section>
+
+            <h2>14. Transition</h2>
+
+            <span class="tag">transition</span>
+
+            <p>
+                Makes CSS changes happen smoothly over time.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage depth">
+
+                        <div class="product instant-card" tabindex="0">
+                            <span>🎁</span>
+                            <b>Hover Over Me</b>
+                        </div>
+
+                    </div>
+
+                    <figcaption>Without Transition</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage depth">
+
+                        <div class="product hover-card" tabindex="0">
+                            <span>🎁</span>
+                            <b>Hover Over Me</b>
+                        </div>
+
+                    </div>
+
+                    <figcaption>With Transition</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>.card {
+    transition: transform 0.5s;
+}
+
+.card:hover {
+    transform: rotateY(45deg);
+}</code></pre>
+
+            <p>
+                <b>Application:</b> Hover effects and smooth animations.
+            </p>
+
+        </section>
+
+
+        <!-- 15. Text Stroke -->
+
+        <section>
+
+            <h2>15. Text Stroke</h2>
+
+            <span class="tag">-webkit-text-stroke</span>
+
+            <p>
+                Adds an outline around text characters.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="normal-text">
+                            WELCOME
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Text</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="stroke-text">
+                            WELCOME
+                        </div>
+
+                    </div>
+
+                    <figcaption>Outlined Text</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>color: transparent;
+-webkit-text-stroke: 2px purple;</code></pre>
+
+            <p>
+                <b>Application:</b> Stylish headings and posters.
+            </p>
+
+        </section>
+
+
+        <!-- 16. Background Clip -->
+
+        <section>
+
+            <h2>16. Background Clip</h2>
+
+            <span class="tag">background-clip</span>
+
+            <p>
+                Can be used to display gradient colours inside text.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="normal-text">
+                            Creative CSS
+                        </div>
+
+                    </div>
+
+                    <figcaption>Normal Text</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <div class="gradient-text">
+                            Creative CSS
+                        </div>
+
+                    </div>
+
+                    <figcaption>Gradient Text</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>background: linear-gradient(
+    to right, purple, pink, blue
+);
+
+background-clip: text;
+color: transparent;</code></pre>
+
+            <p>
+                <b>Application:</b> Landing pages and creative typography.
+            </p>
+
+        </section>
+
+
+        <!-- 17. Object Fit -->
+
+        <section>
+
+            <h2>17. Object Fit</h2>
+
+            <span class="tag">object-fit</span>
+
+            <p>
+                Controls how an image fits inside a fixed-size container.
+            </p>
+
+            <div class="examples">
+
+                <figure>
+
+                    <div class="stage">
+
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize"
+                             class="fit-image fill" alt="Stretched flower">
+
+                    </div>
+
+                    <figcaption>object-fit: fill</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize"
+                             class="fit-image contain" alt="Contained flower">
+
+                    </div>
+
+                    <figcaption>object-fit: contain</figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <div class="stage">
+
+                        <img src="https://images.openai.com/static-rsc-4/MRRWz5bQpVUBRWnLmI0JvmkxdnU9NOn8RRwwrPEmvaNtZuQuxO47utqGwuw_4c-qT7xRoc16Z0At0V89LVZtyApH7GOAvbWh9ptvojrowQCgvSfmuRrEDlkctYobsiBeCZkeOXp_EdoRDVy2gST3AYeqHdOX32SIkvRHGZe5VrXe7Yu7tDInfDKUs8zygXba?purpose=fullsize"
+                             class="fit-image cover" alt="Cropped flower">
+
+                    </div>
+
+                    <figcaption>object-fit: cover</figcaption>
+
+                </figure>
+
+            </div>
+
+            <pre><code>object-fit: fill;
+
+object-fit: contain;
+
+object-fit: cover;</code></pre>
+
+            <p>
+                <b>Application:</b> Product images and image galleries.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer Section -->
+
+    <footer>
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Transforming Simple Web Pages into Creative Digital Experiences
+        </p>
+
+        <p>
+            Designed using HTML, CSS and JavaScript
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript for Show and Hide Property Names -->
+
+    <script>
+
+        var button = document.getElementById("toggle");
+
+        var showcase = document.getElementById("showcase");
+
+        button.addEventListener("click", function () {
+
+            var hidden = showcase.classList.toggle("hide-tags");
+
+            button.textContent = hidden
+                ? "Show CSS Properties"
+                : "Hide CSS Properties";
+
+            button.setAttribute("aria-pressed", String(!hidden));
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: white;
+            color: black;
+            padding: 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+        }
+
+        span {
+            color: white;
+            background: rgb(86, 26, 151);
+            border: 2px solid rgb(86, 26, 151);
+            padding: 10px;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin: 10px;
+            position: sticky;
+        }
+
+        nav a {
+            color: black;
+            padding: 5px;
+            transition: all 0.3s;
+
+        }
+
+        nav a:hover {
+            color: rgb(86, 26, 151)
+        }
+
+        .s1 {
+            font-size: 60px;
+            background: linear-gradient rgba(216, 205, 205, 0);
+            display: flex;
+            flex-basis: 50%;
+            padding: 20px;
+            align-items: top;
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .div>iframe {
+            background: linear-gradient(rgba(217, 211, 211, 0.9));
+        }
+
+        .s1>div>img {
+            padding: 30px;
+            background: 20px rgb(242, 129, 73);
+            border: 0px solid rgb(242, 129, 73);
+            border-top-left-radius: 700px;
+            border-bottom-left-radius: 700px;
+            display: flex;
+        }
+
+        .img {
+            height: 90%;
+            width: 90%;
+            transform: all 0.3s;
+        }
+
+        img:hover {
+            transform: translate(0, -100px);
+            transition: all ease-in-out;
+        }
+
+        .services {
+            background-color: #583dc5;
+            color: white;
+            padding: 120px 12%;
+            font-family: Arial, sans-serif;
+        }
+        .services h1 {
+            font-size: 65px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 80px;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 60px;
+            row-gap: 100px;
+        }
+
+        .service-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .service-box i {
+            font-size: 32px;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .service-text h3 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .service-text p {
+            font-size: 16px;
+            color: #c4b7ed;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+
+            .services {
+                padding: 60px 8%;
+            }
+            .services h1 {
+                font-size: 40px;
+                margin-bottom: 50px;
+            }
+            .services-container {
+                grid-template-columns: 1fr;
+                row-gap: 40px;
+            }
+        }
+        .portfolio {
+            background: linear-gradient(to bottom,
+                    #583dc5 350px,
+                    #333333 350px);
+
+            padding: 25px 6% 80px 10%;
+        }
+        .gallery {
+            display: flex;
+            width: 100%;
+        }
+        .gallery-column {
+            width: 33.33%;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-column img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        .pineapple {
+            aspect-ratio: 5 / 7;
+        }
+        .coffee {
+            aspect-ratio: 5 / 4.3;
+        }
+        .book {
+            aspect-ratio: 5 / 4;
+        }
+
+        .tshirt {
+            aspect-ratio: 5 / 4.5;
+        }
+
+        .packaging {
+            aspect-ratio: 5 / 5.1;
+        }
+
+        .helmet {
+            aspect-ratio: 5 / 6;
+        }
+
+        .bag {
+            aspect-ratio: 5 / 5.1;
+        }
+
+        .notebook {
+            aspect-ratio: 5 / 4.8;
+        }
+
+        .frame {
+            aspect-ratio: 5 / 5.1;
+        }
+        .gallery-column img:hover {
+            filter: brightness(75%);
+        }
+
+        @media (max-width: 768px) {
+
+            .portfolio {
+                padding: 20px;
+            }
+
+            .gallery {
+                flex-direction: column;
+            }
+
+            .gallery-column {
+                width: 100%;
+            }
+        }
+
+        .achievements {
+            background-color: #353535;
+            color: white;
+            text-align: center;
+            padding: 50px 8% 120px;
+            font-family: Arial, sans-serif;
+        }
+
+        .project-button {
+            margin-bottom: 170px;
+        }
+
+        .project-button a {
+            display: inline-block;
+            background-color: #ff8055;
+            color: white;
+            padding: 25px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+
+        .project-button a:hover {
+            background-color: #583dc5;
+            transform: translateY(-5px);
+        }
+
+
+        .achievement-heading h1 {
+            font-size: 55px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .achievement-heading p {
+            font-size: 25px;
+            font-weight: normal;
+        }
+        .achievement-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 75px;
+        }
+
+        .achievement-box {
+            width: 20%;
+            text-align: center;
+        }
+
+        .achievement-box h2 {
+            font-size: 80px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+
+        .achievement-box h3 {
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .achievement-box p {
+            font-size: 17px;
+            color: #20c5a8;
+        }
+
+        @media (max-width: 768px) {
+
+            .achievement-heading h1 {
+                font-size: 35px;
+            }
+
+            .achievement-container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 40px;
+            }
+
+            .achievement-box {
+                width: 40%;
+            }
+
+            .achievement-box h2 {
+                font-size: 55px;
+            }
+
+            .project-button {
+                margin-bottom: 80px;
+            }
+        }
+        .crew-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .crew-intro {
+            width: 48%;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .crew-background {
+            position: absolute;
+            font-size: clamp(150px, 23vw, 400px);
+            font-weight: 900;
+            color: #f3f3f3;
+            top: 50%;
+            left: -40px;
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+
+        .crew-intro h1 {
+            font-size: 70px;
+            font-weight: 900;
+            color: #333333;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .crew-intro p {
+            font-size: 25px;
+            color: #333333;
+            line-height: 1.4;
+            max-width: 420px;
+        }
+
+
+        .team-card {
+            display: flex;
+            width: 48%;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px #00000012;
+            min-height: 360px;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            box-shadow: 0 15px 35px #00000020;
+        }
+
+
+        .team-card>img {
+            width: 50%;
+            object-fit: cover;
+        }
+
+
+        .join-image {
+            width: 50%;
+            position: relative;
+        }
+
+        .join-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+        }
+
+
+        .join-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            color: #583dc5;
+            padding: 22px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .join-button:hover {
+            background-color: #583dc5;
+            color: white;
+        }
+
+
+        .team-info {
+            width: 50%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .team-info h3 {
+            font-size: 22px;
+            color: #333333;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .team-info h4 {
+            color: #00bba7;
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 35px;
+        }
+
+        .team-info p {
+            color: #888888;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .team-dots span {
+            width: 11px;
+            height: 11px;
+            background-color: #72d7da;
+            border-radius: 50%;
+        }
+
+        .team-dots span:last-child {
+            background-color: #00b9bd;
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .meet-team {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .meet-team a {
+            display: inline-block;
+            padding: 25px 45px;
+            background-color: #06cbb5;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .meet-team a:hover {
+            background-color: #583dc5;
+            transform: translateY(-5px);
+        }
+
+        .process-section {
+            display: flex;
+            background-color: #583dc5;
+            color: white;
+        }
+
+
+        .process-box {
+            width: 33.33%;
+            min-height: 600px;
+            padding: 280px 5% 100px;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            box-shadow: 5px 0 20px #00000008;
+            transition: 0.3s;
+        }
+
+        .process-number {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            font-size: clamp(150px, 23vw, 400px);
+            font-weight: 900;
+            color: white;
+            opacity: 0.07;
+            line-height: 1;
+            z-index: -1;
+        }
+
+        .process-content h2 {
+            font-size: clamp(30px, 3.3vw, 55px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 30px;
+        }
+
+        .process-content p {
+            font-size: 17px;
+            color: #c4b7ed;
+            line-height: 1.7;
+        }
+
+
+        .process-box:hover {
+            background-color: #e8e7eb;
+        }
+
+
+        .contact-section {
+            background-color: white;
+            padding: 120px 9% 80px;
+            text-align: center;
+        }
+
+        .contact-heading h1 {
+            font-size: 55px;
+            font-weight: 900;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+
+        .contact-heading p {
+            font-size: 25px;
+            color: #555555;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 90px;
+        }
+
+
+        .contact-card {
+            width: 33.33%;
+            background-color: white;
+            padding: 75px 35px 90px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px #00000010;
+            transition: 0.3s;
+        }
+
+        .contact-icon {
+            width: 110px;
+            height: 110px;
+            border: 1px solid #eeeeee;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 35px;
+            transition: 0.3s;
+        }
+
+        .contact-icon i {
+            font-size: 42px;
+            color: #583dc5;
+        }
+
+
+        .contact-card h3 {
+            font-size: 21px;
+            color: #333333;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            font-size: 17px;
+            color: #888888;
+            line-height: 1.8;
+        }
+
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px #00000020;
+        }
+
+        .contact-card:hover .contact-icon {
+            background-color: #583dc5;
+        }
+
+        .contact-card:hover .contact-icon i {
+            color: white;
+        }
+
+        .agency-footer {
+            background-color: #353535;
+            color: white;
+        }
+
+
+
+        .footer-main {
+            padding: 100px 10%;
+        }
+
+
+
+        .follow-us {
+            margin-bottom: 100px;
+        }
+
+        .follow-us h2 {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .follow-us p {
+            font-size: 23px;
+        }
+
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 35px;
+        }
+
+
+        .footer-box h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+
+
+        .footer-box p {
+            font-size: 16px;
+            color: #bbbbbb;
+            line-height: 1.8;
+        }
+
+        .footer-box a {
+            color: #bbbbbb;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .footer-box a:hover {
+            color: #06cbb5;
+        }
+
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 27px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #06cbb5;
+            transform: translateY(-5px);
+        }
+
+
+
+        .footer-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .footer-gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .footer-gallery img:hover {
+            opacity: 0.6;
+        }
+
+        .copyright {
+            background-color: #242424;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .copyright p {
+            font-size: 17px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+
+            .master-crew {
+                padding: 60px 5%;
+            }
+
+            .crew-top,
+            .team-members,
+            .process-section,
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .crew-intro,
+            .team-card,
+            .process-box,
+            .contact-card {
+                width: 100%;
+            }
+
+            .crew-intro h1 {
+                font-size: 45px;
+            }
+
+            .crew-intro p {
+                font-size: 20px;
+            }
+
+            .crew-background {
+                font-size: 200px;
+                left: 0;
+            }
+
+            .team-card {
+                min-height: 300px;
+            }
+
+            .team-info {
+                padding: 20px;
+            }
+
+            .team-info h3 {
+                font-size: 18px;
+            }
+
+            .team-dots {
+                width: 100%;
+                margin-bottom: 50px;
+            }
+
+            .process-box {
+                min-height: 400px;
+                padding: 180px 10% 60px;
+            }
+
+            .process-number {
+                font-size: 250px;
+                top: 20px;
+            }
+
+            .process-content h2 {
+                font-size: 40px;
+            }
+
+            .contact-section {
+                padding: 60px 5%;
+            }
+
+            .contact-heading h1 {
+                font-size: 40px;
+            }
+
+            .contact-container {
+                margin-top: 50px;
+            }
+
+            .footer-main {
+                padding: 60px 8%;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 40px;
+            }
+
+            .follow-us {
+                margin-bottom: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card {
+                flex-direction: column;
+            }
+
+            .team-card>img,
+            .join-image,
+            .team-info {
+                width: 100%;
+            }
+
+            .team-card>img,
+            .join-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- nav bar -->
+    <header>
+        <h1>Jevelin<span>CA</span></h1>
+        <nav>
+            <a href="">Home</a>
+            <a href="">Services</a>
+            <a href="">Projects</a>
+            <a href="">Team</a>
+            <a href="">Partners</a>
+            <a href="">Contacts</a>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-brands fa-facebook"></i>
+        </nav>
+
+    </header>
+    <!-- heading -->
+    <section class="s1">
+        <div>
+            <h1>Creative Adgency</h1>
+        </div>
+        <div><img
+                src="https://jevelin.shufflehound.com/creative-agency/wp-content/uploads/sites/24/2018/09/Group-10-copy-3.png"
+                alt=""></div>
+    </section>
+
+    <!-- Services and Portfolio Section -->
+
+    <section class="services" id="services">
+
+        <h1>SERVICES<br>& PORTFOLIO</h1>
+
+        <div class="services-container">
+
+            <!-- Brand Identity -->
+
+            <div class="service-box">
+                <i class="fa-regular fa-id-card"></i>
+
+                <div class="service-text">
+                    <h3>Brand Identity</h3>
+                    <p>There live the blind texts. Separated they
+                        live in Bookmarksgrove right</p>
+                </div>
+            </div>
+
+            <!-- Marketing -->
+
+            <div class="service-box">
+                <i class="fa-solid fa-bullhorn"></i>
+
+                <div class="service-text">
+                    <h3>Marketing</h3>
+                    <p>Far far away, behind the word mountains,
+                        far from the countries Vokalia</p>
+                </div>
+            </div>
+
+            <!-- Strategy -->
+
+            <div class="service-box">
+                <i class="fa-solid fa-chalkboard"></i>
+
+                <div class="service-text">
+                    <h3>Strategy</h3>
+                    <p>A small river named Duden flows by their
+                        place and supplies it with the necessary</p>
+                </div>
+            </div>
+
+            <!-- Web Design -->
+
+            <div class="service-box">
+                <i class="fa-solid fa-desktop"></i>
+
+                <div class="service-text">
+                    <h3>Web Design</h3>
+                    <p>It is a paradisematic country, in which
+                        roasted parts of sentences</p>
+                </div>
+            </div>
+
+            <!-- UI and UX -->
+
+            <div class="service-box">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+
+                <div class="service-text">
+                    <h3>UI & UX</h3>
+                    <p>Fly into your mouth even the all-powerful
+                        Pointing on that</p>
+                </div>
+            </div>
+
+            <!-- Graphic Design -->
+
+            <div class="service-box">
+                <i class="fa-solid fa-paint-roller"></i>
+
+                <div class="service-text">
+                    <h3>Graphic Design</h3>
+                    <p>Has no control about the blind texts it is
+                        an almost unorthographic life</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+
+    <section class="portfolio" id="projects">
+
+        <div class="gallery">
+
+            <!-- First Column -->
+
+            <div class="gallery-column">
+
+                <img src="https://images.openai.com/static-rsc-4/p2ieaT5GIKXX58tgF62HsgySvvBfLA9jLOdZwPH_DWXG33YSgdL9us-BEALVPstTF7zlzC5NFx_s95VQ6ATopOD4EUb-Cl6wXWujlqLTvtiQxtYf3G6o1JgUspDcEoGaOLKqIq29u-gvAcOKr1ouUKSxb3Gmr-EJxz9DjL_0ana9fbvjoEn5gVRr3Z58738M?purpose=fullsize"
+                    class="pineapple" alt="Pineapple Design">
+
+                <img src="https://images.openai.com/static-rsc-4/saOiATkCT3skhutNBqXxpFjsUESHQzBmcrEVE2u98FkidcI8Pqr6BS44lmN-b7nABkXNzwORG7UEyIfwO2MGGfkXAxK4HN9cTJwvOrGa2ksyBdre3lWKD1rVrOCqYIpCWBMcj6EhsnV9-VWTXM4lmGjqxya-4S2LgMlirBI4HOYrH-Ks9PFwlLEM1MTPSCTF?purpose=fullsize"
+                    class="coffee" alt="Coffee Cup Design">
+
+                <img src="https://images.openai.com/static-rsc-4/Gd1lzmPQV00brb4G3aEvAM1G78ZdTPoGNhXDSXDlb8DsvGsMb3WsJzK1aJdntMB1XAw6SsUDqNkq_O4gZD9GQWYmzCtYUi3upTJaNto8Spe9CoJGbPoXw2nrUDVecl2PPkPmFp9HdHjb5zegVpIngARwIsBNAFyzX9GJ0Is2xX9mdwAHRAC2ykxEVTkyHO3a?purpose=fullsize"
+                    class="book" alt="Book Design">
+
+            </div>
+
+            <!-- Second Column -->
+
+            <div class="gallery-column">
+
+                <img src="https://images.openai.com/static-rsc-4/IUAUFm7_fdvUNIvmX_BHZ1k_8UgLfvXdq6F83d5ZtbVfZXa_fVoTNDm30OTAHDeCcKuNuH96_CYEuD83oUnvI4xPECa5FfgAMb9gStR2crUWdi0v9UecwBtsuv_rz0vtJJdX8vMWr6iQJKBoKl5leYaavc_0FkmHLNFHNC_CL7uiTAa6UCavD0ErgMmZzHt_?purpose=fullsize"
+                    class="tshirt" alt="T-Shirt Design">
+
+                <img src="https://images.openai.com/static-rsc-4/do-fseDmhfkmhv7lIz_9DHFfdNijWAWMkiHMl2_d4SM-Ij17Nn7LmQgHeEqt-Lw796Ai3GlK498GRNivf_sgM61PQQ8DsBCA7pNaw7b_jb4_TAhwc1vDSN6YXlFQyGR8cXXUUt0PdiBmq59nNdAEDqmtnfXgbMzgDSIxRYtbK8_qOLN0eFpH9L0f8tCALfel?purpose=fullsize"
+                    class="packaging" alt="Packaging Design">
+
+                <img src="https://images.openai.com/static-rsc-4/DLiQdFBp4ROm2SKrTFpFzJD1nUoiJvmRv0M5pKIk-zn6kMqbC2_YaQqJUFhgCiQDYqF-FnUgCffuIg2x3Cjwf9RM4p8SNyOcR9ONNdZNn-MizX00xEBDqipYn5D8ronC3IPTHGlzpKNcjEYk2ebyr7Fa7tB0uNo7f6jyC2PICJ64ivNViUJ1JEBWpZ5aYsxW?purpose=fullsize"
+                    class="helmet" alt="Helmet Design">
+
+            </div>
+
+            <!-- Third Column -->
+
+            <div class="gallery-column">
+
+                <img src="https://images.openai.com/static-rsc-4/8CF-CJ2UEBNgKwhB2PDZmewC5QVO9Jj-YDjwU-jp9VkLLuHg6xLJfj11IJ2GSeaYI1octbr8WUfoYWjvfKAvuvPbq5kwwmGrYJe6Swusb9i_xC3dLpfBREcIfvXGMdSthfWlRD2xKAP7cLhE1vhBqL5yMTqjyj3kGA9npLm2iSQyUayFGsvx76ojSwN44P4d?purpose=fullsize"
+                    class="bag" alt="Bag Design">
+
+                <img src="https://images.openai.com/static-rsc-4/Zq_sa3wlICOHd4vO5cAmlcCqohDcVUjDdvh6JyisKZS_Oy8m2ozqd9Y5kx4Jw3p6JyMlg1oBTWtIdU_YTE5dK1A-HewSs1QjpbOewGi7Wl9yC9Iq2UBLNmARI8AnmzTjXEhfNw8Rj5j_CuNvKIhwC4LNwP4jA0VPgtw2y9ubgTo_DSiOS4D2Ni5a91Zppf9U?purpose=fullsize"
+                    class="notebook" alt="Notebook Design">
+
+                <img src="https://images.openai.com/static-rsc-4/aTJREVaY2V7DR7ChGpk_nJCnkwONAU8fKtpmGouqU5MflzYqvghe4JVjzZoM3EwA038fox42ro_OMqxOdqneSFZA0SJuSgGHOp8UTXLyxwNCEuqeMdRl24l-U-wGtFJI_VI8jxGz4wShDxxSUxolS53kfDxq6TkGUf0kqrfw14KhO4EVBgjiOR1etVVzFQTU?purpose=fullsize"
+                    class="frame" alt="Frame Design">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Achievements Section -->
+
+
+    <section class="achievements">
+
+        <!-- View All Projects Button -->
+
+        <div class="project-button">
+            <a href="#projects">View All Projects</a>
+        </div>
+
+        <!-- Achievements Heading -->
+
+        <div class="achievement-heading">
+            <h1>ACHIEVEMENTS</h1>
+            <p>We are proud of</p>
+        </div>
+
+        <!-- Achievements Container -->
+
+        <div class="achievement-container">
+
+            <div class="achievement-box">
+                <h2>18</h2>
+                <h3>Awwwards</h3>
+                <p>Winnings</p>
+            </div>
+
+            <div class="achievement-box">
+                <h2>24</h2>
+                <h3>Adweek</h3>
+                <p>Reviews</p>
+            </div>
+
+            <div class="achievement-box">
+                <h2>7</h2>
+                <h3>The Weeby</h3>
+                <p>Awards</p>
+            </div>
+
+            <div class="achievement-box">
+                <h2>12</h2>
+                <h3>Omma</h3>
+                <p>Winnings</p>
+            </div>
+
+            <div class="achievement-box">
+                <h2>4</h2>
+                <h3>Design pick</h3>
+                <p>Reviews</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Team Members -->
+
+    <div class="team-members" id="team-members">
+
+        <!-- First Team Member -->
+
+        <div class="team-card">
+
+            <img src="https://images.openai.com/static-rsc-4/mzt2NdEsDoS21DyVvWgjCExZ_otawoJN7b59UpVm6dLeihdpBS20It1QeeoIKAiLwj8hnZp4aQkcxZJbKG_GhRjXY6C4ObR5u6AZfhznjXHfigpGU0RbDOURcVE0tw7M0JefIid_CM0NQ9nw6KLa9vjJlItlYCWoN6WafQPxAS5yAtap2HPuoJhV8oqeNJah?purpose=fullsize"
+                alt="Team Member">
+
+            <div class="team-info">
+                <h3>KATE WILSON</h3>
+
+                <h4>advertising</h4>
+
+                <p>Highly experienced professional
+                    that is going to make amazing
+                    things for you</p>
+            </div>
+
+        </div>
+
+        <!-- Second Team Member -->
+
+        <div class="team-card">
+
+            <img src="https://images.openai.com/static-rsc-4/1iLFcoPVXl86DmhQWgoeXSk4jAaNj_EnTSQRlAb8mGTFtR2vTRTXtb-JMu5p3ktsfbVuYtj7Z7nAEQ8uJG6B7JPmYoKC2kSikKnORlyJ8cGqN9puSesXDf5k_jfZJ81tISz0BFPie72Iu9FAp7WB9bIjUgJajmysZLgeH8tFzmdmhFwi8bMyD8iOrny8lm8v?purpose=fullsize"
+                alt="Team Member">
+
+            <div class="team-info">
+                <h3>JOHN BROWN</h3>
+
+                <h4>developer</h4>
+
+                <p>Highly experienced professional
+                    that is going to make amazing
+                    things for you</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Meet the Team Button -->
+
+    <div class="meet-team">
+        <a href="#team-members">Meet the team</a>
+    </div>
+
+    </section>
+
+
+    <!-- PROJECT PROCESS SECTION  -->
+
+    <section class="process-section">
+
+        <!-- Step 1 -->
+
+        <div class="process-box">
+
+            <span class="process-number">01</span>
+
+            <div class="process-content">
+
+                <h2>Project<br>Visualisation</h2>
+
+                <p>On her way she met a copy. The copy warned
+                    the Little Blind Text, that where it came from</p>
+
+            </div>
+
+        </div>
+
+        <!-- Step 2 -->
+
+        <div class="process-box">
+
+            <span class="process-number">02</span>
+
+            <div class="process-content">
+
+                <h2>Creation<br>&amp; Selection</h2>
+
+                <p>One day however a small line of blind text by
+                    the name of Lorem Ipsum</p>
+
+            </div>
+
+        </div>
+
+        <!-- Step 3 -->
+
+        <div class="process-box">
+
+            <span class="process-number">03</span>
+
+            <div class="process-content">
+
+                <h2>Launching<br>Campaign</h2>
+
+                <p>She packed her seven versalia, put her initial
+                    into the belt and made herself on the way</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!--  CONTACT US SECTION  -->
+
+    <section class="contact-section" id="contacts">
+
+        <div class="contact-heading">
+
+            <h1>CONTACT US</h1>
+
+            <p>&amp; let us help you</p>
+
+        </div>
+
+        <div class="contact-container">
+
+            <!-- Support Card -->
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <h3>Support</h3>
+
+                <p>Just let us know if you have any
+                    questions regarding our services</p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+
+                <h3>Printing &amp; Lettering</h3>
+
+                <p>We can tell you all about our
+                    techniques and other specifics</p>
+
+            </div>
+
+            <!-- Marketing Card -->
+
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+
+                <h3>Media &amp; Marketing</h3>
+
+                <p>Just let us know if you have any
+                    questions regarding our services</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- footer -->
+    <footer class="agency-footer">
+
+        <div class="footer-main">
+
+            <!-- Follow Us Heading -->
+
+            <div class="follow-us">
+
+                <h2>FOLLOW US</h2>
+
+                <p>#jevelincreative</p>
+
+            </div>
+
+            <div class="footer-container">
+
+                <!-- Office Address -->
+
+                <div class="footer-box">
+
+                    <h3>Office</h3>
+
+                    <p>
+                        Office San Diego — 845 15th Street,
+                        Suite 906 San Diego, CA 92120
+                        Mountain View — 1398 Villa St
+                        Mountain View, CA 96841
+                    </p>
+
+                </div>
+
+                <!-- Contact Details -->
+
+                <div class="footer-box">
+
+                    <h3>Start a conversation</h3>
+
+                    <p>
+                        <a href="mailto:hi@creativeagency.com">
+                            hi@creativeagency.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="tel:+18587556922">
+                            +1.858.755.6922
+                        </a>
+                    </p>
+
+                </div>
+
+                <!-- Social Media Icons -->
+
+                <div class="footer-box">
+
+                    <h3>Social</h3>
+
+                    <div class="social-icons">
+
+                        <a href="https://www.instagram.com/" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://twitter.com/" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Latest Projects -->
+
+                <div class="footer-box">
+
+                    <h3>Latest Projects</h3>
+
+                    <div class="footer-gallery">
+
+                        <a href="#projects">
+                            <img src="pineapple.jpg" alt="Pineapple">
+                        </a>
+
+                        <a href="#projects">
+                            <img src="tshirt.jpg" alt="T-Shirt">
+                        </a>
+
+                        <a href="#projects">
+                            <img src="bag.jpg" alt="Bag">
+                        </a>
+
+                        <a href="#projects">
+                            <img src="box.jpg" alt="Packaging">
+                        </a>
+
+                        <a href="#projects">
+                            <img src="notebook.jpg" alt="Notebook">
+                        </a>
+
+                        <a href="#projects">
+                            <img src="coffee.jpg" alt="Coffee Cup">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright &copy; 2017 JevelinTheme -
+                Theme by Shufflehound</p>
+        </div>
+    </footer>
+</body>
+
+</html>
