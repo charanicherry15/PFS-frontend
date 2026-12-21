@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container{
+          
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:20px;
+        }
+        #container>div{
+            padding:10px;
+              background: lightseagreen;
+              color: white;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="c1()">Add to cart</button>
+    <div id="container"></div>
+    <script>
+        
+        
+        function c1(){
+        let name=prompt('enter a name')
+        let branch=prompt('enter branch')
+        let age=+prompt('enter age')
+        console.log(name,branch,age)
+       
+
+        let container=document.getElementById('container')
+        let output=`
+        <div>
+            <h1>${name}</h1>
+            <p>${branch}</p>
+            <p>${age}</p>
+            </div> `
+            container.innerHTML+=output
+            console.log(output) 
+        }
+
+
+    </script>
+    
+</body>
+</html>
