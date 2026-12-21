@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function greet() {
+            console.log('Welcome to JavaScript')
+        }
+        greet();
+        greet();
+        greet();
+
+        function studentdetails(name, age, course) {
+            console.log(`Hello ${name} welcome to the page`);
+            console.log(`age is ${age} and my course is ${course}`);
+        }
+
+        studentdetails("john", "26", "python");
+
+        function sum(a, b) {
+            return a + b;
+        }
+        function sub(a, b) {
+            return a - b;
+        }
+        function mul(a, b) {
+            return a * b;
+        }
+        function div(a, b) {
+            return a / b;
+        }
+
+        console.log(sum(10, 20));
+        console.log(sub(20, 10));
+        console.log(mul(10, 2));
+        console.log(div(8, 2));
+
+        let cal = a1 => a1 * a1;
+        console.log(cal(4));
+        let cal1 = b1 => b1 ** 3;
+        console.log(cal1(2));
+
+        let large = (c1, d1) => {
+            if (c1 > d1) {
+                return c1
+            }
+            else {
+                return d1
+            }
+        };
+        console.log(large(20, 10))
+
+        let sum1 = (a2, b2) => {
+            return a2 + b2
+        }
+        console.log(sum1(1, 2))
+
+        let l1 = (c2, d2) => c2 > d2 ? c2 : d2
+        console.log(l1(30, 40))
+
+
+        let welcome = function () {
+            return "hello guest";
+        };
+
+        console.log(welcome());
+
+        (function() {
+    console.log("Welcome to the Javascript Class");
+})();
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

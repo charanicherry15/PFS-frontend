@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let sum=(a,b)=>{
+            return a+b
+        }
+        console.log(sum(1,2))
+        console.log(sum(3,2))
+
+        // we can eliminate (),{}, and return
+        let mul=a=>a*a
+        console.log(mul(5))
+
+        // ananomous
+        let div=function(a,b){
+            return a/b
+        }
+        console.log(div(5,2));
+
+        (function(){
+            alert('welcome to the web page')
+        })()
+
+        function addtocart(a){
+            console.log('products are added to the cart')
+            a(order)
+        }
+
+        function payment(b){
+            console.log('payment proceed')
+            console.log('payment completed')
+            b()
+        }
+        function order(){
+            console.log('order placed')
+        }
+
+        addtocart(payment)
+
+    </script>
+</body>
+</html>
